@@ -1,0 +1,21 @@
+{%- set values = data[field.field_name] -%}
+{%- for value in values -%}
+    {%- set key_initiative = h.dge_get_key_initiative_drupal_taxonomy_term(value['ai_homepage']) -%}
+    {%- if key_initiative -%}
+        <tr>
+            <th colspan="2">{{h.scheming_language_text(key_initiative['titulo_interno_languages'])}}</th>
+        </tr>
+        <tr>
+            <th class="large text--color-primary-dark">
+                {{ _('Website') }}
+            </th>
+            <td>
+                <ul>
+                {%- for page in value['ai_page'] -%}
+                    <li><a href="{{ page }}" target="_blank">{{ page }}</a></li>
+                {%- endfor -%}
+                </ul>
+            </td>
+        </tr>
+    {%- endif -%}
+{%- endfor -%}

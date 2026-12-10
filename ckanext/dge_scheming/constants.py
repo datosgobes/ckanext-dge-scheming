@@ -47,6 +47,32 @@ VALUE = 'value'
 DATOSGOBES_THEME_PREFIX = 'http://datos.gob.es/kos/sector-publico/sector/'
 FREQUENCY_EUROPEAN_PREFIX = 'http://publications.europa.eu/resource/authority/frequency/'
 
+
+class DataEntityClassifier:
+    """Allowed editorial classifiers for datasets and dataservices."""
+
+    NTI = 'ES_NTI'
+    DCAT_AP_ES = 'ES_DCAT-AP-ES'
+    PROTECTED = 'ES_PROTEGIDO'
+    HVD = 'ES_HVD'
+    UNKNOWN = 'UNKNOWN'
+
+
+DATASET_CLASSIFIER_VALUES = {
+    DataEntityClassifier.NTI,
+    DataEntityClassifier.DCAT_AP_ES,
+    DataEntityClassifier.PROTECTED,
+    DataEntityClassifier.HVD,
+    DataEntityClassifier.UNKNOWN,
+}
+
+DATASERVICE_CLASSIFIER_VALUES = {
+    DataEntityClassifier.DCAT_AP_ES,
+    DataEntityClassifier.PROTECTED,
+    DataEntityClassifier.HVD,
+    DataEntityClassifier.UNKNOWN,
+}
+
 # Constants for schema fields choices
 NTI_CHOICES_FIELD_LANGUAGE = 'language'
 NTI_CHOICES_FIELD_SPATIAL = 'spatial'

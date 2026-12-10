@@ -392,3 +392,10 @@ msgstr "Añadir datos"
 msgid "Save & add another"
 msgstr "Guardar y añadir otro"
 
+#: ckanext/dge_scheming/validators.py:86
+msgid "Only one editorial classifier is allowed"
+msgstr "Solo se permite un clasificador editorial"
+
+#: ckanext/dge_scheming/validators.py:96
+msgid "Invalid editorial classifier"
+msgstr "Clasificador editorial no válido"

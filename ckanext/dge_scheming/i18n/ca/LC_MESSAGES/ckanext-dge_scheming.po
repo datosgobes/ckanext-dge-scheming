@@ -393,3 +393,10 @@ msgstr ""
 msgid "Save & add another"
 msgstr ""
 
+#: ckanext/dge_scheming/validators.py:86
+msgid "Only one editorial classifier is allowed"
+msgstr "Només es permet un classificador editorial"
+
+#: ckanext/dge_scheming/validators.py:96
+msgid "Invalid editorial classifier"
+msgstr "Classificador editorial no vàlid"

@@ -1,0 +1,9 @@
+{%- set values = data[field.field_name] -%}
+<ul>
+{%- for value in values -%}
+   {%- if not h.dge_is_key_initiative(value) -%}
+      <li>{{ value['ai_identifier'] }}</li>
+   {%- endif -%}
+{%- endfor -%}
+</ul>
+

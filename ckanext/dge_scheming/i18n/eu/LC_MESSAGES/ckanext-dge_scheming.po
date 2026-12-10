@@ -391,3 +391,11 @@ msgstr ""
 #: ckanext/dge_scheming/templates/scheming/package/snippets/resource_form.html:82
 msgid "Save & add another"
 msgstr ""
+
+#: ckanext/dge_scheming/validators.py:86
+msgid "Only one editorial classifier is allowed"
+msgstr "Sailkatzaile editorial bakarra onartzen da"
+
+#: ckanext/dge_scheming/validators.py:96
+msgid "Invalid editorial classifier"
+msgstr "Sailkatzaile editorial baliogabea"

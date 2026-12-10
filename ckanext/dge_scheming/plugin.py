@@ -79,7 +79,8 @@ class DgeSchemingPlugin(plugins.SingletonPlugin, lib_plugins.DefaultTranslation)
             'dge_scheming_multiple_text': validators.dge_scheming_multiple_text,
             'multiple_checkbox_language': validators.multiple_checkbox_language,
             'dge_visibility_to_private': validators.dge_visibility_to_private,
-            'dge_private_to_visibility': validators.dge_private_to_visibility
+            'dge_private_to_visibility': validators.dge_private_to_visibility,
+            'editorial_note_validator': validators.editorial_note_validator
             #'multiple_select_dataservice': validators.multiple_select_dataservice
             }
 

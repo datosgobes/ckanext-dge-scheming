@@ -75,6 +75,44 @@ def scheming_validator(fn):
     return fn
 
 
+@scheming_validator
+@register_validator
+def editorial_note_validator(field, schema):
+    """Default and validate the editorial classifier for the entity type.
+
+    Manual entities default to the Spanish DCAT-AP classifier. Federated
+    entities without a classifier default to ``UNKNOWN``. The schema selects
+    the allowed classifiers for datasets or dataservices.
+    """
+    schema_dataset_type = schema.get('dataset_type') if isinstance(schema, dict) else None
+
+    def validator(key, data, errors, context):
+        """Apply the classifier default and reject unsupported values."""
+        value = data.get(key, missing)
+        if value is missing or value is None or value == '':
+            value = (
+                ds_constants.DataEntityClassifier.UNKNOWN
+                if dh.dge_has_guid(data)
+                else ds_constants.DataEntityClassifier.DCAT_AP_ES
+            )
+            data[key] = value
+
+        if isinstance(value, (list, tuple, set)):
+            errors[key].append(_('Only one editorial classifier is allowed'))
+            return
+
+        dataset_type = schema_dataset_type or (context or {}).get('package_type') or data.get('type')
+        allowed_values = (
+            ds_constants.DATASERVICE_CLASSIFIER_VALUES
+            if dataset_type == 'dataservice'
+            else ds_constants.DATASET_CLASSIFIER_VALUES
+        )
+        if value not in allowed_values:
+            errors[key].append(_('Invalid editorial classifier'))
+
+    return validator
+
+
 """
 FIELD TYPE URL
 """
@@ -100,12 +138,17 @@ def uri_text(field, schema):
         if not dh.dge_has_guid(data):
             url_from_access_url(data,key)
         value = data[key]
-    
+
         is_url = False
         if ('is_url' in field):
             is_url = field['is_url']
-        
+
+        is_uri_optional = field.get('is_uri_optional', False)
+
         if value is not missing:
+            valid_uri_schemes = _get_valid_uri_schemes()
+            if not value or (is_uri_optional and not value.startswith(valid_uri_schemes)):
+                return
             if value:
                 if is_url and not dh.dge_is_url(value):
                     errors[key].append(_('The URL format is not valid'))
@@ -149,6 +192,15 @@ def uri_text(field, schema):
 
 def uri_text_output(value):
     return value
+
+def _get_valid_uri_schemes():
+    uri_schemes = config.get('ckanext.dge-scheming.valid_uri_schemes', 'http://, https://')
+    valid_uri_schemes = tuple(
+        s.strip() 
+        for s in uri_schemes.split(',')
+        if s.strip()
+    )
+    return valid_uri_schemes
 
 
 """

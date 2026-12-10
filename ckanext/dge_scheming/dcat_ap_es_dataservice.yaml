@@ -133,20 +133,20 @@ dataset_fields:
 
 - field_name: theme
   label: 
-    en: "Categories"
-    es: "Categor\u00EDas"
-    ca: "Categories"
-    gl: "Categor\u00EDas"
-    eu: "Kategoriak"
+    en: "Sectors"
+    es: "Sectores"
+    ca: "Sectors"
+    gl: "Sectores"
+    eu: "Sektoreak"
   required: true
   preset: multiple_theme_select
   form_snippet: dge_multiple_theme_select_with_help.html
   help_popover_text:
-    en: "Categor\u00EDa principal del servicio. Use la taxonom\u00EDa de sectores: http://datos.gob.es/kos/sector-publico/sector."
-    es: "Categor\u00EDa principal del servicio. Use la taxonom\u00EDa de sectores: http://datos.gob.es/kos/sector-publico/sector."
-    ca: "Categor\u00EDa principal del servicio. Use la taxonom\u00EDa de sectores: http://datos.gob.es/kos/sector-publico/sector."
-    gl: "Categor\u00EDa principal del servicio. Use la taxonom\u00EDa de sectores: http://datos.gob.es/kos/sector-publico/sector."
-    eu: "Categor\u00EDa principal del servicio. Use la taxonom\u00EDa de sectores: http://datos.gob.es/kos/sector-publico/sector."
+    en: "Sector principal del servicio. Use la taxonom\u00EDa de sectores: http://datos.gob.es/kos/sector-publico/sector."
+    es: "Sector principal del servicio. Use la taxonom\u00EDa de sectores: http://datos.gob.es/kos/sector-publico/sector."
+    ca: "Sector principal del servicio. Use la taxonom\u00EDa de sectores: http://datos.gob.es/kos/sector-publico/sector."
+    gl: "Sector principal del servicio. Use la taxonom\u00EDa de sectores: http://datos.gob.es/kos/sector-publico/sector."
+    eu: "Sector principal del servicio. Use la taxonom\u00EDa de sectores: http://datos.gob.es/kos/sector-publico/sector."
   help_popover_url:
     en: "https://datosgobes.github.io/DCAT-AP-ES/#DataService.theme"
     es: "https://datosgobes.github.io/DCAT-AP-ES/#DataService.theme"
@@ -510,5 +510,25 @@ dataset_fields:
     ca: "Especificar una URI que referencie a un documento que contenga informaci\u00F3n relevante sobre el conjunto de datos"
     gl: "Especificar una URI que referencie a un documento que contenga informaci\u00F3n relevante sobre el conjunto de datos"
     eu: "Especificar una URI que referencie a un documento que contenga informaci\u00F3n relevante sobre el conjunto de datos"
+
+- field_name: editorial_note
+  label:
+    en: "Clasificador"
+    es: "Clasificador"
+    ca: "Clasificador"
+    gl: "Clasificador"
+    eu: "Clasificador"
+  help_text:
+    en: "Clasificador del dataset que indica si es nti, dcat_ap_es, protegido, hvd, ..."
+    es: "Clasificador del dataset que indica si es nti, dcat_ap_es, protegido, hvd, ..."
+    ca: "Clasificador del dataset que indica si es nti, dcat_ap_es, protegido, hvd, ..."
+    gl: "Clasificador del dataset que indica si es nti, dcat_ap_es, protegido, hvd, ..."
+    eu: "Clasificador del dataset que indica si es nti, dcat_ap_es, protegido, hvd, ..."
+  required: true
+  form_snippet: null
+  display_snippet: null
+  validators: editorial_note_validator not_empty unicode_safe
+  output_validators: not_empty unicode_safe
+  hidden: true
 
 resource_fields: []

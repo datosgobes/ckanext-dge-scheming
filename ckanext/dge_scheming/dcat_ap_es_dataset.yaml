@@ -263,20 +263,20 @@ dataset_fields:
 
 - field_name: theme
   label: 
-    en: "Categories"
-    es: "Categor\u00EDas"
-    ca: "Categories"
-    gl: "Categor\u00EDas"
-    eu: "Kategoriak"
+    en: "Sectors"
+    es: "Sectores"
+    ca: "Sectors"
+    gl: "Sectores"
+    eu: "Sektoreak"
   required: true
   preset: multiple_theme_select
   form_snippet: dge_multiple_theme_select_with_help.html
   help_popover_text:
-    en: "Categor\u00EDa principal del conjunto de datos. Incluya al menos un tema de la taxonom\u00EDa de sectores primarios."
-    es: "Categor\u00EDa principal del conjunto de datos. Incluya al menos un tema de la taxonom\u00EDa de sectores primarios."
-    ca: "Categor\u00EDa principal del conjunto de datos. Incluya al menos un tema de la taxonom\u00EDa de sectores primarios."
-    gl: "Categor\u00EDa principal del conjunto de datos. Incluya al menos un tema de la taxonom\u00EDa de sectores primarios."
-    eu: "Categor\u00EDa principal del conjunto de datos. Incluya al menos un tema de la taxonom\u00EDa de sectores primarios."
+    en: "Sector principal del conjunto de datos. Incluya al menos un tema de la taxonom\u00EDa de sectores primarios."
+    es: "Sector principal del conjunto de datos. Incluya al menos un tema de la taxonom\u00EDa de sectores primarios."
+    ca: "Sector principal del conjunto de datos. Incluya al menos un tema de la taxonom\u00EDa de sectores primarios."
+    gl: "Sector principal del conjunto de datos. Incluya al menos un tema de la taxonom\u00EDa de sectores primarios."
+    eu: "Sector principal del conjunto de datos. Incluya al menos un tema de la taxonom\u00EDa de sectores primarios."
   help_popover_url:
     en: "https://datosgobes.github.io/DCAT-AP-ES/#Dataset.theme"
     es: "https://datosgobes.github.io/DCAT-AP-ES/#Dataset.theme"
@@ -791,8 +791,48 @@ dataset_fields:
     ca: "Altre identificador"
     gl: "Outro identificador"
     eu: "Beste identifikatzaile bat"
-  preset: ignore_empty_multiple_text
   hidden: true
+  repeating_subfields:
+  - field_name: ai_identifier_uri
+    preset: uri_text
+    label:
+      en: "Other identifier URI"
+      es: "URI del otro identificador"
+      ca: "URI de l'altre identificador"
+      gl: "URI do outro identificador"
+      eu: "Beste identifikatzailearen URIa"
+  - field_name: ai_identifier
+    preset: uri_text
+    is_uri_optional: true
+    label:
+      en: "Other identifier"
+      es: "Otro identificador"
+      ca: "Altre identificador"
+      gl: "Outro identificador"
+      eu: "Beste identifikatzaile bat"
+  - field_name: ai_page
+    preset: multiple_uri_text
+    label:
+      en: "Page"
+      es: "P\u00E1gina"
+      ca: "P\u00E1gina"
+      gl: "P\u00E1gina"
+      eu: "P\u00E1gina"
+  - field_name: ai_homepage
+    preset: uri_text
+    label:
+      en: "Homepage"
+      es: "Homepage"
+      ca: "Homepage"
+      gl: "Homepage"
+      eu: "Homepage"
+  - field_name: ai_has_key_initiative_candidate
+    label:
+      en: "Has key initiative candidate"
+      es: "Tiene iniciativa destacada candidata"
+      ca: "Tiene iniciativa destacada candidata"
+      gl: "Tiene iniciativa destacada candidata"
+      eu: "Tiene iniciativa destacada candidata"
   help_text: 
     en: "Especificar una URI que exprese un identificador secundario del conjunto de datos"
     es: "Especificar una URI que exprese un identificador secundario del conjunto de datos"
@@ -802,11 +842,11 @@ dataset_fields:
 
 - field_name: creator
   label: 
-    en: "Author"
-    es: "Autor"
-    ca: "Autor"
-    gl: "Autor"
-    eu: "Egilea"
+    en: "Authors"
+    es: "Autores"
+    ca: "Autors"
+    gl: "Autores"
+    eu: "Egileak"
   hidden: true
   repeating_subfields:
   - field_name: creator_name_translated
@@ -1340,7 +1380,26 @@ dataset_fields:
   hidden: true
   is_url: true
 
-# TODO
+- field_name: editorial_note
+  label:
+    en: "Clasificador"
+    es: "Clasificador"
+    ca: "Clasificador"
+    gl: "Clasificador"
+    eu: "Clasificador"
+  help_text:
+    en: "Clasificador del dataset que indica si es nti, dcat_ap_es, protegido, hvd, ..."
+    es: "Clasificador del dataset que indica si es nti, dcat_ap_es, protegido, hvd, ..."
+    ca: "Clasificador del dataset que indica si es nti, dcat_ap_es, protegido, hvd, ..."
+    gl: "Clasificador del dataset que indica si es nti, dcat_ap_es, protegido, hvd, ..."
+    eu: "Clasificador del dataset que indica si es nti, dcat_ap_es, protegido, hvd, ..."
+  required: true
+  form_snippet: null
+  display_snippet: null
+  validators: editorial_note_validator not_empty unicode_safe
+  output_validators: not_empty unicode_safe
+  hidden: true
+
 resource_fields:
 - field_name: url
   label: URL
@@ -2234,5 +2293,3 @@ resource_fields:
     ca: "Especificar una URI que referencie el idioma en el que se encuentra la informaci\u00F3n contenida en la distribuci\u00F3n. Se debe usar el vocabulario: http://publications.europa.eu/resource/authority/language"
     gl: "Especificar una URI que referencie el idioma en el que se encuentra la informaci\u00F3n contenida en la distribuci\u00F3n. Se debe usar el vocabulario: http://publications.europa.eu/resource/authority/language"
     eu: "Especificar una URI que referencie el idioma en el que se encuentra la informaci\u00F3n contenida en la distribuci\u00F3n. Se debe usar el vocabulario: http://publications.europa.eu/resource/authority/language"
-
-
